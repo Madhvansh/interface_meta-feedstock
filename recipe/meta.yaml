@@ -18,17 +18,20 @@ requirements:
   host:
     - pip
     - python {{ python_min }}
-    - poetry
-    - poetry-dynamic-versioning
+    - hatchling
+    - hatch-vcs
   run:
     - python >={{ python_min }}
 
 test:
   requires:
+    - pip
     - python {{ python_min }}
   imports:
     - interface_meta
     - interface_meta.utils
+  commands:
+    - pip check
 
 about:
   home: https://github.com/matthewwardrop/interface_meta
